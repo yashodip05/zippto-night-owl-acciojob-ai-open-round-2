@@ -23,9 +23,8 @@ st.set_page_config(page_title="Zippto Night Owl", layout="wide")
 
 @st.cache_data
 def load() -> pd.DataFrame:
-    df = pd.read_csv(BASE / "data" / "cleaned_orders_since_launch.csv",
-                     )
-    return df
+    parts = [pd.read_csv(BASE / "data" / f"cleaned_part{i}.csv") for i in range(1, 5)]
+    return pd.concat(parts, ignore_index=True)
 
 
 df = load()
