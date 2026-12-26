@@ -1,0 +1,14 @@
+question,answer
+Q1_delivered_after_cleaning_all_16wk,316981
+Q2_net_gmv_by_city_since_launch,"{""Bengaluru"": {""delivered_gmv"": 32768928.700000003, ""refunds_gmv"": -645156.9600000001, ""net_gmv"": 32123771.740000002}, ""Mumbai"": {""delivered_gmv"": 29750190.000000004, ""refunds_gmv"": -586162.51, ""net_gmv"": 29164027.490000002}, ""Gurugram"": {""delivered_gmv"": 17351666.92, ""refunds_gmv"": -334294.26, ""net_gmv"": 17017372.66}, ""Hyderabad"": {""delivered_gmv"": 17133019.82, ""refunds_gmv"": -317167.30000000005, ""net_gmv"": 16815852.52}}"
+Q3_night_share_pct,16.890390615106547
+Q3_counts,"{""night"": 29343, ""day"": 144383, ""total"": 173726}"
+Q4_aov,"{""night"": 475.07597246361996, ""day"": 575.3007707278556}"
+Q5_on_time_pct,"{""night"": 80.31216985311659, ""day"": 66.58401612378188}"
+Q6_margin_per_order,"{""night"": -24.36332519510616, ""day"": 94.88292634312904, ""night_excl_refund_adj"": -21.521774515216574, ""day_excl_refund_adj"": 97.17427785265579}"
+Q7_most_negative_city_night,"{""city"": ""Hyderabad"", ""margin_per_order_final"": -54.673071803991306, ""orders"": 5061}"
+Q8_night_repeat,"{""night_customers"": 8968, ""repeat_customers"": 7687, ""repeat_rate_pct"": 85.71587867975022}"
+Q9_refund_rate,"{""night"": {""refunded_gmv_abs"": 378998.28, ""delivered_gmv"": 13940154.26, ""refund_rows"": 1357, ""rate_pct"": 2.718752410706824}, ""day"": {""refunded_gmv_abs"": 1503782.75, ""delivered_gmv"": 83063651.17999998, ""refund_rows"": 4320, ""rate_pct"": 1.810398084646296}}"
+Q10_duplicate_rows_removed,3702
+Q11_raw_utc_rows,102224
+Q12_night_orders_per_assigned_user,"{""free_delivery"": 0.74670584889563, ""control"": 0.6501291742416994, ""lift_pct"": 14.854997818945147, ""free_orders"": 15754, ""control_orders"": 13589, ""free_users"": 21098, ""control_users"": 20902}"

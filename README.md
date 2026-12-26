@@ -1,40 +1,60 @@
-# Zippto Night Owl — AccioJob India AI Open Round 2
+# Zippto Night Owl — are late-night orders making or losing money?
 
-**Track:** Data Analyst (Gen AI), Build · **Author:** Yashodip Kamble
-**Deadline:** Sunday 27 December 2026, 11:59 PM IST
+AccioJob India AI Open, Round 2 (Data Analyst Gen AI, Build).
+Night delivery (00:00–04:00 IST) launched 28 Sep 2026 in 4 cities, with the
+delivery fee waived for a random half of users. This project settles, with
+data, whether nights make or lose money and whether free delivery pays.
 
-## The question
-Zippto, a 10-minute grocery app, launched midnight–4 AM delivery in 4 cities
-8 weeks ago and waived the delivery fee for a random half of users. The CFO
-says nights burn cash; Growth says nights build habit. This project settles
-it with data: **does midnight–4 AM delivery make or lose money, and did free
-delivery help or hurt?**
+**Headline:** night margin **−₹24.36/order** after night store cost
+(+₹45.87 before it) vs day **+₹94.88/order**; free delivery lifts orders
++14.85%/user overall but with no conversion/AOV effect, −₹12.73 margin per
+assigned user, and a lift that decays to ~0 by week 8.
 
-## Deliverables (M1–M7)
-| # | Item | Where |
-|---|---|---|
-| M1 | Data-quality audit: issue, rows affected, fix, before/after counts | `report/` |
-| M2 | Contribution margin per order by hour band and city | `report/`, `sql/` |
-| M3 | The 12 business questions, each with its exact query | `sql/`, `report/` |
-| M4 | Free-delivery experiment readout: randomisation check, significance, CIs, novelty effect | `notebooks/`, `report/` |
-| M5 | Live dashboard: orders, GMV, AOV, margin/order, repeat rate, on-time % (filters: city, hour band, week, experiment group) | `dashboard/` + live link below |
-| M6 | One-page CFO memo: decision, 3 evidence points, risks | `report/` |
-| M7 | AI judgment log: where AI helped, how it was checked, where it was wrong | `report/` |
+## Run the dashboard
 
-**Live dashboard:** _link added once deployed and tested_
-**Report:** _PDF added in `report/` once analysis is complete_
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-## Definitions (locked, used everywhere)
-- All timestamps converted to **IST** before hour-banding; **night = 00:00–04:00 IST**.
-- Refunds (negative rows) and test orders are flagged and excluded from headline metrics.
-- **Contribution margin/order = net revenue (GMV − discounts) − rider cost − packaging − store cost allocation.**
+Filters: city, hour band, week since launch, experiment group.
+KPIs: orders, GMV, AOV, margin/order, repeat rate, on-time %.
+Toggle allocates the fixed night store cost (₹70.23/night order).
 
-## How to reproduce
-1. Place the raw dataset CSVs in `data/raw/` (raw files are never edited).
-2. `python notebooks/profile_dataset.py data/raw report/dataset_profile.md` — first-pass M1 profile.
-3. Cleaning + analysis scripts/notebooks in `notebooks/`; queries in `sql/`.
-4. Dashboard: `streamlit run dashboard/app.py` (see `dashboard/requirements.txt`).
+## Reproduce the analysis
 
-## Status
-Work in progress. Analysis starts from the official dataset only — no
-numbers in this repo are estimated or invented.
+```bash
+# place the raw dataset CSVs in data/ (orders.csv, customers.csv,
+# stores.csv, riders.csv, experiment_assignment.csv, cost_sheet.json,
+# cost_rider_by_hour.csv), then:
+python3 analysis.py     # writes results/ (results.json, answers_12.csv, ...)
+```
+
+`analysis.py` runs 8 internal cross-checks and prints the headline answers.
+The dashboard reads the compact cleaned file
+`data/cleaned_orders_since_launch.csv.gz` (173,726 delivered orders since
+launch), so it runs without the raw dataset.
+
+## Repo structure
+
+```
+app.py            Streamlit dashboard (M5)
+report.md         Full report: M1 data quality, M2 unit economics,
+                  M3 12 questions, M4 experiment, M6 CFO memo, M7 AI judgment
+queries.sql       The 12 questions in SQL (DuckDB/SQLite style, cleaned table)
+analysis.py       Reproducible cleaning + analysis pipeline (all numbers)
+requirements.txt  Python dependencies
+data/             cleaned_orders_since_launch.csv.gz (dashboard input),
+                  cleaned_all_statuses.csv.gz (SQL input)
+results/          results.json, answers_12.csv, margin/experiment CSVs
+```
+
+## Definitions (locked)
+
+Night = 00:00–04:00 IST; since launch = ≥ 28 Sep 2026. `legacy_pos`
+timestamps are UTC → converted to IST; `app` timestamps are IST. Duplicates
+deduplicated on `order_id` (3,702 rows; only 1,133 exact-row dupes). Test
+orders removed; cancelled excluded. Refunds (negative rows, stamped +6h)
+attributed to the original order. Net revenue = 0.22×(GMV−discount) +
+delivery fee; packaging ₹7; rider cost by hour; night store cost
+₹2,300 × 16 stores × 56 nights = ₹20,60,800. See `report.md` for caveats.
